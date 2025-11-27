@@ -1,0 +1,25 @@
+<p>{{color()}}</p>
+<p>{{names()}}</p>
+<option *ngFor="let quantity of qtyAvailable()">{{quantity}}</option>
+<div>
+  <p>{{selectedVehicle().name}}</p>
+</div>
+<div>
+  <p>{{selectedVehicle().price}}</p>
+</div>
+
+<div>
+  <select
+    change="onQuantitySelected($any($event.target).value)"
+    [(ngModel)]="quantity"
+  >
+    <option disabled value="">-----Select a quantity-----</option>
+    <option *ngFor="let qt of qtyAvailable()">{{qt}}</option>
+  </select>
+</div>
+
+<div>
+  <p>{{selectedVehicle().name}}</p>
+  <p>{{selectedVehicle().price | number:'1.2-2'}}</p>
+  <p style="font-weight: bold">Total:{{exPrice() | number:'1.2-2'}}</p>
+</div>
